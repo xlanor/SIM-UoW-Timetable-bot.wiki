@@ -46,4 +46,11 @@ Replace **your.public.na.me** with your front facing domain.
 [DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-install-mongodb-on-ubuntu-16-04) has some good guides on how to install MongoDB. Note that you should probably secure it after that, as mongo is notorious for having unsafe practices in their default installation configuration.
 
 ### Redis
+[Redis](https://redis.io/) is used as an in-memory data store. It's currently used to communicate between the bot application and celery.
+
+[DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-redis-on-ubuntu-16-04) has some good guides on setting up Redis.
+
+### RabbitMQ
+[RabbitMQ](https://www.rabbitmq.com/) acts as the message broker for Celery.
+[Celery](http://docs.celeryproject.org/en/latest/getting-started/first-steps-with-celery.html)'s documentation does cover how to get started with rabbitMQ as the default broker.
 
