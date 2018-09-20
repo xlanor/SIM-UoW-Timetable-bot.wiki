@@ -40,3 +40,10 @@ Replace **your.public.na.me** with your front facing domain.
 
 <hr>
 
+### MongoDB
+[MongoDB](https://www.mongodb.com/) is used as the primary backend database.
+
+[DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-install-mongodb-on-ubuntu-16-04) has some good guides on how to install MongoDB. Note that you should probably secure it after that, as mongo is notorious for having unsafe practices in their default installation configuration.
+
+### Redis
+
