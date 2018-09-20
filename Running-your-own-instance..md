@@ -1,0 +1,42 @@
+# Initial Setup
+
+Apart from utilizing python to run this bot, this bot uses webhooks, and will require some additional knowledge of web server configuration to set up and run successfully.
+
+I have not attempted any setup on a Windows server, you are on your own.
+
+The bot is using methods that are only implemented in Python3.6. Ubuntu 18.04LTS supports python 3.6 as the default python3. Alternatively, if you're using debian, centos or other distros which do not have 3.6 as the default, you can either compile it from source or install it using the deadsnakes ppa.
+
+**Please do not attempt to replace the system Python.**
+
+<hr>
+
+### Web Server
+
+[Nginx](https://www.nginx.com/) is used as the preferred method for setting up a reverse proxy.
+
+[PTB](https://github.com/python-telegram-bot/python-telegram-bot/wiki/Webhooks)'s documentation on the reverse proxy should be sufficient for the setup.
+
+For reference, this is my own nginx configuration that I am using.
+```
+(venv) jingkai@ubuntu-bionic:~$ cat /etc/nginx/sites-available/your.public.na.me
+server {
+    listen              443 ssl;
+    server_name         your.public.na.me; // ie: bot.jingkai.com
+    ssl_certificate     /openssl_keys/cert.pem;
+    ssl_certificate_key /openssl_keys/private.key;
+
+    location /**STAGING_TOKEN_HERE**{
+
+        proxy_pass http://127.0.0.1:8080;
+    }
+    location /**LIVE_TOKEN_HERE**{
+	proxy_pass http://127.0.0.1:8081;
+    }
+}
+```
+Replace **STAGING_TOKEN_HERE** and **LIVE_TOKEN_HERE** respectively (Or simply use one port, whatever you prefer.)
+
+Replace **your.public.na.me** with your front facing domain.
+
+<hr>
+
