@@ -10,7 +10,9 @@ The bot is using methods that are only implemented in Python3.6. Ubuntu 18.04LTS
 
 <hr>
 
-### Web Server
+## Web Server
+
+### Nginx
 
 [Nginx](https://www.nginx.com/) is used as the preferred method for setting up a reverse proxy.
 
@@ -40,6 +42,8 @@ Replace **your.public.na.me** with your front facing domain.
 
 <hr>
 
+## Data Stores and Message Brokers
+
 ### MongoDB
 [MongoDB](https://www.mongodb.com/) is used as the primary backend database.
 
@@ -54,3 +58,59 @@ Replace **your.public.na.me** with your front facing domain.
 [RabbitMQ](https://www.rabbitmq.com/) acts as the message broker for Celery.
 [Celery](http://docs.celeryproject.org/en/latest/getting-started/first-steps-with-celery.html)'s documentation does cover how to get started with rabbitMQ as the default broker.
 
+<hr>
+
+## Additional Programs
+
+### Google Chrome
+[google-chrome-stable](https://www.ubuntuupdates.org/ppa/google_chrome?dist=stable) is avaliable as a ppa on debian-based system. You will need this for running the bot as it uses a headless instance to scrape records from SIMConnect
+
+<hr>
+
+## Setup and Running an instance.
+
+* Make a folder where you want to run the bot
+
+  ```mkdir src; cd src```
+
+* Initalise a git repository and do a git clone.
+
+  ```git init```
+  
+  ```git clone https://github.com/xlanor/SIM-UoW-Timetable-bot-v2.git```
+
+* _Optional_: Set up your own virtualenv.
+
+* do a ```pip install requirements.txt```
+
+* Edit the configuration file to fill up the proper values.
+
+* Run celery with 
+
+  ```celery -A cel worker -l info -f /your/log/location/celery.log```
+  > You can also run this with the ```--concurrency``` flag, but I cheaped out on the server so I can't do that
+  >
+  > I could have ran this as a system service but it was throwing some errors, so I used nohup to run this.
+* Run the bot with
+  ```python3 bot.py```
+  > You can also daemonise it with systemd or initd. This is an example of my system service with venv.
+
+```
+(venv) jingkai@ubuntu-bionic:/projects/timetable_v2/src$ cat /etc/systemd/system/hera.service
+[Unit]
+Description=Hera - Timetable bot v2
+After=network.target
+
+[Service]
+User=jingkai
+Group=jingkai
+Environment="PATH=/projects/timetable_v2/venv/bin"
+WorkingDirectory=/projects/timetable_v2/src
+ExecStart=/projects/timetable_v2/venv/bin/python bot.py
+ExecReload=/bin/kill -s HUP $MAINPID
+ExecStop=/bin/kill -s TERM $MAINPID
+
+[Install]
+WantedBy=multi-user.target
+
+```
