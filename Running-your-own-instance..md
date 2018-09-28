@@ -8,7 +8,7 @@ The bot is using methods that are only implemented in Python3.6. Ubuntu 18.04LTS
 
 **Please do not attempt to replace the system Python.**
 
-This wiki page assumes you're running a debian based system. It is possible to set this up on another system, but you will need to do some research on your own. I have previously hosted it on centOS before.
+This wiki page assumes you're running a debian based system. It is possible to set this up on another system, but you will need to do some research on your own. I have previously hosted it on centOS and Fedora server before.
 
 <hr>
 
