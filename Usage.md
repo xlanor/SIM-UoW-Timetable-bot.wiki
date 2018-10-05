@@ -34,3 +34,7 @@
 **1.4 Application Key**
 
 ![Application Key](https://i.imgur.com/nsMJzhZ.png)
+
+* Give the bot your application key. This will be used to encrypt the password.
+* We use 2 way encryption because I need to get your password to help you update your timetable.
+
